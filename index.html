@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigitalShield | Digital Safety Awareness</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =====================================================
+           LOGIN / SIGNUP SCREEN
+        ===================================================== */
+
+        #authScreen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(0, 130, 255, 0.14),
+                    transparent 40%
+                ),
+                linear-gradient(
+                    135deg,
+                    #02060c,
+                    #00030a,
+                    #03101d
+                );
+
+            z-index: 999999;
+
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+
+            padding: 40px 35px;
+
+            box-sizing: border-box;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(10, 27, 45, 0.97),
+                    rgba(3, 12, 22, 0.98)
+                );
+
+            border: 1px solid rgba(25, 199, 255, 0.3);
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 0 60px
+                rgba(0, 140, 255, 0.15);
+
+            text-align: center;
+
+            animation: authOpen 0.5s ease;
+        }
+
+
+        @keyframes authOpen {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        .auth-shield {
+            width: 75px;
+            height: 85px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 38px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #00aaff,
+                    #005eff
+                );
+
+            clip-path: polygon(
+                50% 0%,
+                90% 14%,
+                86% 65%,
+                50% 100%,
+                14% 65%,
+                10% 14%
+            );
+
+            filter:
+                drop-shadow(0 0 12px #008cff)
+                drop-shadow(0 0 25px #006eff);
+        }
+
+
+        .auth-card h1 {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+
+        .auth-card h1 span {
+            color: #19c7ff;
+        }
+
+
+        .auth-subtitle {
+            color: #9eb2c8;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+
+        /* TABS */
+
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+
+            margin-bottom: 25px;
+
+            padding: 5px;
+
+            border-radius: 10px;
+
+            background: rgba(255,255,255,0.04);
+        }
+
+
+        .auth-tab {
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 7px;
+
+            background: transparent;
+
+            color: #9fb1c5;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .auth-tab.active {
+            background: #008cff;
+            color: white;
+
+            box-shadow:
+                0 0 18px
+                rgba(0,140,255,0.25);
+        }
+
+
+        /* FORM */
+
+        .auth-form {
+            display: none;
+        }
+
+
+        .auth-form.active {
+            display: block;
+        }
+
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 17px;
+        }
+
+
+        .input-group label {
+            display: block;
+
+            color: #c9d7e6;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .input-box {
+            position: relative;
+        }
+
+
+        .input-box input {
+            width: 100%;
+
+            padding: 14px 45px 14px 15px;
+
+            box-sizing: border-box;
+
+            border-radius: 9px;
+
+            border: 1px solid #28445d;
+
+            background: #07131f;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.25s;
+        }
+
+
+        .input-box input:focus {
+            border-color: #00aaff;
+
+            box-shadow:
+                0 0 15px
+                rgba(0,170,255,0.12);
+        }
+
+
+        .password-eye {
+            position: absolute;
+
+            right: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            cursor: pointer;
+
+            color: #8ea5ba;
+
+            font-size: 18px;
+        }
+
+
+        .auth-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #008cff,
+                    #005eff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 25px
+                rgba(0,140,255,0.35);
+        }
+
+
+        .auth-message {
+            min-height: 20px;
+
+            margin-top: 15px;
+
+            font-size: 14px;
+        }
+
+
+        .auth-note {
+            color: #71869b;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-top: 20px;
+        }
+
+
+        /* =====================================================
+           LOGOUT BUTTON
+        ===================================================== */
+
+        .logout-button {
+            margin-left: 10px;
+
+            padding: 9px 14px;
+
+            border-radius: 7px;
+
+            border: 1px solid #31516c;
+
+            background: transparent;
+
+            color: #9ec7df;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+
+        .logout-button:hover {
+            color: white;
+            border-color: #19c7ff;
+        }
+
+
+        /* =====================================================
+           CENTER DIGITAL SAFETY SECTION
+        ===================================================== */
+
+        .protected-content {
+            width: 100%;
+            max-width: 1200px;
+
+            margin: 100px auto 0;
+
+            padding: 0 25px;
+
+            box-sizing: border-box;
+        }
+
+
+        .section-heading {
+            width: 100%;
+
+            text-align: center;
+
+            margin: 0 auto 50px;
+        }
+
+
+        .section-heading span {
+            display: block;
+
+            color: #19c7ff;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .section-heading h2 {
+            color: white;
+
+            font-size:
+                clamp(32px, 5vw, 52px);
+
+            line-height: 1.15;
+
+            margin: 0 auto 18px;
+
+            text-align: center;
+        }
+
+
+        .section-heading p {
+            color: #b9c8d9;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            max-width: 700px;
+
+            margin: 0 auto;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            width: 100%;
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            min-height: 600px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 80px;
+
+            padding: 70px 40px;
+
+            box-sizing: border-box;
+        }
+
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+
+        .hero-visual {
+            flex: 1;
+
+            min-height: 450px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .features {
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+
+            margin: 0 auto 80px;
+        }
+
+
+        .feature-card {
+            min-height: 230px;
+
+            padding: 30px;
+
+            box-sizing: border-box;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(10, 28, 45, 0.95),
+                    rgba(5, 14, 25, 0.95)
+                );
+
+            border:
+                1px solid
+                rgba(25,199,255,0.18);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0,0,0,0.25);
+
+            transition: 0.3s ease;
+        }
+
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+
+            border-color: #19c7ff;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,174,255,0.18);
+        }
+
+
+        .feature-card h2 {
+            color: white;
+
+            font-size: 22px;
+
+            margin: 15px 0 12px;
+        }
+
+
+        .feature-card p {
+            color: #aebfd1;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            margin-bottom: 15px;
+        }
+
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            font-size: 27px;
+
+            background:
+                rgba(0,174,255,0.08);
+
+            border:
+                1px solid
+                rgba(0,174,255,0.15);
+        }
+
+
+        .info-button {
+            background: none;
+
+            border: none;
+
+            color: #19c7ff;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            padding: 0;
+        }
+
+
+        /* =====================================================
+           INFORMATION POPUP
+        ===================================================== */
+
+        .info-modal {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                rgba(0,0,0,0.85);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 99999;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            box-sizing: border-box;
+        }
+
+
+        .info-modal.active {
+            display: flex;
+        }
+
+
+        .info-box {
+            position: relative;
+
+            width: 100%;
+
+            max-width: 780px;
+
+            max-height: 88vh;
+
+            overflow-y: auto;
+
+            box-sizing: border-box;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0c1929,
+                    #07101c
+                );
+
+            border:
+                1px solid #29445f;
+
+            border-radius: 22px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 0 60px
+                rgba(0,174,255,0.16);
+        }
+
+
+        .close-modal {
+            position: absolute;
+
+            top: 16px;
+            right: 18px;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            border: 1px solid #304b66;
+
+            background: #101d2d;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 8px;
+        }
+
+
+        .info-box h2 {
+            color: white;
+
+            font-size: 32px;
+
+            margin: 0 0 18px;
+        }
+
+
+        .info-box h3 {
+            color: #19c7ff;
+
+            font-size: 20px;
+
+            margin-top: 28px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .info-box p {
+            color: #b9c8d9;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+
+        .info-box ul {
+            color: #c5d2e0;
+
+            line-height: 1.9;
+
+            padding-left: 25px;
+        }
+
+
+        .safety-tip {
+            margin-top: 22px;
+
+            padding: 18px;
+
+            background:
+                rgba(0,180,255,0.08);
+
+            border:
+                1px solid
+                rgba(0,190,255,0.20);
+
+            border-left:
+                4px solid #18bfff;
+
+            border-radius: 12px;
+
+            color: #d9f5ff;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+
+                gap: 30px;
+
+                text-align: center;
+
+                padding: 50px 25px;
+            }
+
+
+            .hero-visual {
+                width: 100%;
+                min-height: 350px;
+            }
+
+
+            .features {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+
+            .navigation {
+                display: none;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .auth-card {
+                padding: 30px 22px;
+            }
+
+
+            .auth-card h1 {
+                font-size: 26px;
+            }
+
+
+            .protected-content {
+                margin-top: 60px;
+
+                padding:
+                    0 15px;
+            }
+
+
+            .section-heading h2 {
+                font-size: 32px;
+            }
+
+
+            .section-heading p {
+                font-size: 15px;
+            }
+
+
+            .hero {
+                min-height: auto;
+
+                padding:
+                    45px 18px;
+            }
+
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-box {
+                padding:
+                    28px 22px;
+
+                max-height: 92vh;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         LOGIN / SIGNUP SCREEN
+    ===================================================== -->
+
+    <div id="authScreen">
+
+        <div class="auth-card">
+
+            <div class="auth-shield">
+                🛡️
+            </div>
+
+
+            <h1>
+                Digital<span>Shield</span>
+            </h1>
+
+
+            <p class="auth-subtitle">
+                Your Digital Safety Center
+            </p>
+
+
+            <!-- TABS -->
+
+            <div class="auth-tabs">
+
+                <button
+                    id="loginTab"
+                    class="auth-tab active"
+                    onclick="showLogin()">
+
+                    Login
+
+                </button>
+
+
+                <button
+                    id="signupTab"
+                    class="auth-tab"
+                    onclick="showSignup()">
+
+                    Sign Up
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================= -->
+
+            <form
+                id="loginForm"
+                class="auth-form active"
+                onsubmit="loginUser(event)">
+
+
+                <div class="input-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required>
+
+                        <span
+                            class="password-eye"
+                            onclick="togglePassword('loginPassword', this)">
+
+                            👁️
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit">
+
+                    🔐 Login
+
+                </button>
+
+
+                <div
+                    id="loginMessage"
+                    class="auth-message">
+                </div>
+
+            </form>
+
+
+            <!-- =================================================
+                 SIGNUP FORM
+            ================================================= -->
+
+            <form
+                id="signupForm"
+                class="auth-form"
+                onsubmit="signupUser(event)">
+
+
+                <div class="input-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="text"
+                            id="signupName"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required>
+
+                        <span
+                            class="password-eye"
+                            onclick="togglePassword('signupPassword', this)">
+
+                            👁️
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit">
+
+                    📝 Create Account
+
+                </button>
+
+
+                <div
+                    id="signupMessage"
+                    class="auth-message">
+                </div>
+
+            </form>
+
+
+            <p class="auth-note">
+
+                Demo Login System<br>
+                Account information is stored locally
+                on this computer for the college project.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN WEBSITE
+         HIDDEN UNTIL LOGIN
+    ===================================================== -->
+
+    <div id="websiteContent" style="display:none;">
+
+
+        <!-- =================================================
+             NAVBAR
+        ================================================= -->
+
+        <header class="navbar">
+
+            <div class="brand">
+
+                <div class="brand-shield">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        Digital<span>Shield</span>
+                    </div>
+
+                    <div class="brand-subtitle">
+                        DIGITAL SAFETY AWARENESS
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <nav class="navigation">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="safety.html">
+                    Safety
+                </a>
+
+                <a href="footprint.html">
+                    Footprint
+                </a>
+
+                <a href="checklist.html">
+                    Checker
+                </a>
+
+                <a href="phishing.html">
+                    Phishing
+                </a>
+
+                <a href="quiz.html">
+                    Quiz
+                </a>
+
+
+                <button
+                    class="theme-button"
+                    onclick="toggleTheme()">
+
+                    ☀️
+
+                </button>
+
+
+                <button
+                    class="logout-button"
+                    onclick="logoutUser()">
+
+                    Logout
+
+                </button>
+
+            </nav>
+
+        </header>
+
+
+        <!-- =================================================
+             MAIN
+        ================================================= -->
+
+        <main>
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        CEP • DIGITAL AWARENESS PROJECT
+                    </div>
+
+
+                    <h1>
+
+                        Stay Safe.<br>
+
+                        Think
+                        <span>Digital.</span>
+
+                    </h1>
+
+
+                    <p class="hero-description">
+
+                        Learn how to protect your social media
+                        accounts, understand your digital
+                        footprint and become a smarter
+                        digital citizen.
+
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a
+                            href="#learning"
+                            class="primary-button">
+
+                            📖 &nbsp;
+                            Start Learning →
+
+                        </a>
+
+
+                        <button
+                            class="secondary-button"
+                            onclick="openInfo('quiz')">
+
+                            🧠 &nbsp;
+                            Take Quiz →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SHIELD -->
+
+                <div class="hero-visual">
+
+                    <div class="digital-glow"></div>
+
+                    <div class="orbit orbit-1"></div>
+
+                    <div class="orbit orbit-2"></div>
+
+
+                    <div class="floating-icon top-icon">
+                        👥
+                    </div>
+
+                    <div class="floating-icon left-icon">
+                        🔒
+                    </div>
+
+                    <div class="floating-icon right-icon">
+                        🎣
+                    </div>
+
+                    <div class="floating-icon bottom-left-icon">
+                        👆
+                    </div>
+
+                    <div class="floating-icon bottom-right-icon">
+                        📱
+                    </div>
+
+
+                    <div class="main-shield">
+
+                        <div class="shield-border">
+
+                            <div class="shield-inside">
+
+                                <div class="lock-icon">
+                                    🔒
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DIGITAL SAFETY CENTER
+            ================================================= -->
+
+            <section
+                id="learning"
+                class="protected-content">
+
+
+                <div class="section-heading">
+
+                    <span>
+                        🛡️ DIGITAL SAFETY
+                    </span>
+
+
+                    <h2>
+                        Your Digital Safety Center
+                    </h2>
+
+
+                    <p>
+
+                        Explore important topics to stay
+                        safe, secure and responsible online.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CARDS -->
+
+                <section class="features">
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🛡️
+                        </div>
+
+                        <h2>
+                            Social Media Safety
+                        </h2>
+
+                        <p>
+                            Protect your accounts with strong
+                            privacy settings, secure passwords
+                            and two-factor authentication.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('social')">
+
+                            Explore →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            👣
+                        </div>
+
+                        <h2>
+                            Digital Footprint
+                        </h2>
+
+                        <p>
+                            Understand what you share online
+                            and how your digital footprint
+                            affects you.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('footprint')">
+
+                            Explore →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🎣
+                        </div>
+
+                        <h2>
+                            Phishing Awareness
+                        </h2>
+
+                        <p>
+                            Learn how to identify fake links,
+                            messages and online scams.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('phishing')">
+
+                            Explore →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            🧠
+                        </div>
+
+                        <h2>
+                            Safety Quiz
+                        </h2>
+
+                        <p>
+                            Test your knowledge with our
+                            interactive digital safety quiz.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('quiz')">
+
+                            Take Quiz →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            ☑️
+                        </div>
+
+                        <h2>
+                            Safety Checklist
+                        </h2>
+
+                        <p>
+                            Follow essential safety steps
+                            to stay protected online.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('checklist')">
+
+                            Explore →
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            ℹ️
+                        </div>
+
+                        <h2>
+                            About CEP
+                        </h2>
+
+                        <p>
+                            Learn more about the DigitalShield
+                            CEP Digital Safety Awareness Project.
+                        </p>
+
+                        <button
+                            class="info-button"
+                            onclick="openInfo('about')">
+
+                            Explore →
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================================
+             POPUP
+        ================================================= -->
+
+        <div
+            id="infoModal"
+            class="info-modal">
+
+            <div class="info-box">
+
+                <button
+                    class="close-modal"
+                    onclick="closeInfo()">
+
+                    ×
+
+                </button>
+
+                <div id="modalContent"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 DigitalShield
+                • CEP Digital Safety Awareness Project
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOGIN / SIGNUP JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =================================================
+           CHECK LOGIN
+        ================================================= */
+
+        window.addEventListener("DOMContentLoaded", function() {
+
+            const loggedIn =
+                localStorage.getItem("digitalShieldLoggedIn");
+
+            if (loggedIn === "true") {
+
+                showWebsite();
+
+            }
+
+        });
+
+
+        /* =================================================
+           SHOW LOGIN
+        ================================================= */
+
+        function showLogin() {
+
+            document
+                .getElementById("loginForm")
+                .classList.add("active");
+
+            document
+                .getElementById("signupForm")
+                .classList.remove("active");
+
+
+            document
+                .getElementById("loginTab")
+                .classList.add("active");
+
+            document
+                .getElementById("signupTab")
+                .classList.remove("active");
+
+        }
+
+
+        /* =================================================
+           SHOW SIGNUP
+        ================================================= */
+
+        function showSignup() {
+
+            document
+                .getElementById("signupForm")
+                .classList.add("active");
+
+            document
+                .getElementById("loginForm")
+                .classList.remove("active");
+
+
+            document
+                .getElementById("signupTab")
+                .classList.add("active");
+
+            document
+                .getElementById("loginTab")
+                .classList.remove("active");
+
+        }
+
+
+        /* =================================================
+           SIGNUP
+        ================================================= */
+
+        function signupUser(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("signupName").value.trim();
+
+            const email =
+                document.getElementById("signupEmail").value.trim();
+
+            const password =
+                document.getElementById("signupPassword").value;
+
+
+            if (!name || !email || !password) {
+
+                showSignupMessage(
+                    "Please fill all fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            const account = {
+
+                name: name,
+
+                email: email,
+
+                password: password
+
+            };
+
+
+            localStorage.setItem(
+                "digitalShieldAccount",
+                JSON.stringify(account)
+            );
+
+
+            showSignupMessage(
+                "Account created successfully! Please login.",
+                "success"
+            );
+
+
+            setTimeout(function() {
+
+                document.getElementById("loginEmail").value =
+                    email;
+
+                showLogin();
+
+            }, 1000);
+
+        }
+
+
+        /* =================================================
+           LOGIN
+        ================================================= */
+
+        function loginUser(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document.getElementById("loginEmail").value.trim();
+
+            const password =
+                document.getElementById("loginPassword").value;
+
+
+            const savedAccount =
+                localStorage.getItem("digitalShieldAccount");
+
+
+            if (!savedAccount) {
+
+                showLoginMessage(
+                    "No account found. Please Sign Up first.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            const account =
+                JSON.parse(savedAccount);
+
+
+            if (
+                email === account.email &&
+                password === account.password
+            ) {
+
+                localStorage.setItem(
+                    "digitalShieldLoggedIn",
+                    "true"
+                );
+
+
+                showLoginMessage(
+                    "Login successful!",
+                    "success"
+                );
+
+
+                setTimeout(function() {
+
+                    showWebsite();
+
+                }, 500);
+
+            }
+
+            else {
+
+                showLoginMessage(
+                    "Incorrect email or password.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =================================================
+           SHOW WEBSITE
+        ================================================= */
+
+        function showWebsite() {
+
+            document.getElementById("authScreen").style.display =
+                "none";
+
+            document.getElementById("websiteContent").style.display =
+                "block";
+
+            document.body.style.overflow = "auto";
+
+        }
+
+
+        /* =================================================
+           LOGOUT
+        ================================================= */
+
+        function logoutUser() {
+
+            localStorage.removeItem(
+                "digitalShieldLoggedIn"
+            );
+
+
+            document.getElementById("websiteContent").style.display =
+                "none";
+
+            document.getElementById("authScreen").style.display =
+                "flex";
+
+
+            document.getElementById("loginPassword").value =
+                "";
+
+
+            showLogin();
+
+        }
+
+
+        /* =================================================
+           PASSWORD SHOW / HIDE
+        ================================================= */
+
+        function togglePassword(id, element) {
+
+            const input =
+                document.getElementById(id);
+
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                element.textContent = "🙈";
+
+            }
+
+            else {
+
+                input.type = "password";
+
+                element.textContent = "👁️";
+
+            }
+
+        }
+
+
+        /* =================================================
+           MESSAGES
+        ================================================= */
+
+        function showLoginMessage(message, type) {
+
+            const box =
+                document.getElementById("loginMessage");
+
+            box.textContent = message;
+
+            box.style.color =
+                type === "success"
+                    ? "#38e88b"
+                    : "#ff6b7a";
+
+        }
+
+
+        function showSignupMessage(message, type) {
+
+            const box =
+                document.getElementById("signupMessage");
+
+            box.textContent = message;
+
+            box.style.color =
+                type === "success"
+                    ? "#38e88b"
+                    : "#ff6b7a";
+
+        }
+
+
+        /* =================================================
+           POPUP INFORMATION
+        ================================================= */
+
+        const information = {
+
+            social: `
+                <div class="modal-icon">🛡️</div>
+
+                <h2>Social Media Safety</h2>
+
+                <p>
+                    Protect your social media accounts by
+                    using strong passwords, privacy settings
+                    and two-factor authentication.
+                </p>
+
+                <h3>🔐 Strong Passwords</h3>
+
+                <ul>
+                    <li>Use long and unique passwords.</li>
+                    <li>Use letters, numbers and symbols.</li>
+                    <li>Do not use birthdays or names.</li>
+                    <li>Never share your password.</li>
+                </ul>
+
+                <h3>🔑 Two-Factor Authentication</h3>
+
+                <p>
+                    2FA provides an additional layer of
+                    protection for your account.
+                </p>
+
+                <div class="safety-tip">
+                    💡 Think before you post or share
+                    personal information online.
+                </div>
+            `,
+
+
+            footprint: `
+                <div class="modal-icon">👣</div>
+
+                <h2>Digital Footprint</h2>
+
+                <p>
+                    A digital footprint is the record of
+                    information and activities you leave
+                    behind while using the internet.
+                </p>
+
+                <h3>🌐 Examples</h3>
+
+                <ul>
+                    <li>Social media posts.</li>
+                    <li>Photos and videos.</li>
+                    <li>Comments and reviews.</li>
+                    <li>Online profiles.</li>
+                </ul>
+
+                <h3>🧹 Manage Your Footprint</h3>
+
+                <ul>
+                    <li>Review old posts.</li>
+                    <li>Check privacy settings.</li>
+                    <li>Remove unnecessary information.</li>
+                    <li>Think before posting.</li>
+                </ul>
+            `,
+
+
+            phishing: `
+                <div class="modal-icon">🎣</div>
+
+                <h2>Phishing Awareness</h2>
+
+                <p>
+                    Phishing is an online scam where attackers
+                    try to trick people into sharing information
+                    or clicking unsafe links.
+                </p>
+
+                <h3>🚨 Warning Signs</h3>
+
+                <ul>
+                    <li>Suspicious links.</li>
+                    <li>Unknown senders.</li>
+                    <li>Urgent requests.</li>
+                    <li>Requests for passwords or OTPs.</li>
+                    <li>Unexpected attachments.</li>
+                </ul>
+
+                <div class="safety-tip">
+                    🚨 <strong>Golden Rule:</strong><br><br>
+                    STOP → CHECK → THINK → THEN ACT.
+                </div>
+            `,
+
+
+            quiz: `
+                <div class="modal-icon">🧠</div>
+
+                <h2>Digital Safety Quiz</h2>
+
+                <h3>Question 1</h3>
+
+                <p>
+                    Which password is strongest?
+                </p>
+
+                <ul>
+                    <li>password123</li>
+                    <li>12345678</li>
+                    <li>Your birthday</li>
+                    <li>A long unique password</li>
+                </ul>
+
+                <div class="safety-tip">
+                    ✅ Answer: A long unique password.
+                </div>
+
+                <h3>Question 2</h3>
+
+                <p>
+                    What should you do with a suspicious link?
+                </p>
+
+                <div class="safety-tip">
+                    ✅ Answer: Verify it before taking action.
+                </div>
+            `,
+
+
+            checklist: `
+                <div class="modal-icon">☑️</div>
+
+                <h2>Safety Checklist</h2>
+
+                <h3>🔐 Account Security</h3>
+
+                <ul>
+                    <li>☑️ Use a strong password.</li>
+                    <li>☑️ Enable 2FA.</li>
+                    <li>☑️ Never share passwords.</li>
+                    <li>☑️ Review active sessions.</li>
+                </ul>
+
+                <h3>👤 Privacy</h3>
+
+                <ul>
+                    <li>☑️ Check profile visibility.</li>
+                    <li>☑️ Limit personal information.</li>
+                    <li>☑️ Review old posts.</li>
+                </ul>
+
+                <h3>🚨 Scam Protection</h3>
+
+                <ul>
+                    <li>☑️ Avoid suspicious links.</li>
+                    <li>☑️ Verify unexpected messages.</li>
+                    <li>☑️ Never share OTPs.</li>
+                </ul>
+            `,
+
+
+            about: `
+                <div class="modal-icon">🛡️</div>
+
+                <h2>About DigitalShield</h2>
+
+                <p>
+                    DigitalShield is a CEP Digital Safety
+                    Awareness Project created to spread
+                    awareness about safe and responsible
+                    digital behaviour.
+                </p>
+
+                <h3>🎯 Project Objectives</h3>
+
+                <ul>
+                    <li>Promote safe social media usage.</li>
+                    <li>Improve privacy awareness.</li>
+                    <li>Explain strong passwords.</li>
+                    <li>Teach phishing awareness.</li>
+                    <li>Promote responsible digital citizenship.</li>
+                </ul>
+
+                <div class="safety-tip">
+                    🛡️ <strong>DigitalShield Message:</strong><br><br>
+                    Stay Safe. Think Digital.
+                </div>
+            `
+
+        };
+
+
+        /* =================================================
+           OPEN INFO
+        ================================================= */
+
+        function openInfo(type) {
+
+            const modal =
+                document.getElementById("infoModal");
+
+            const content =
+                document.getElementById("modalContent");
+
+
+            if (!information[type]) {
+                return;
+            }
+
+
+            content.innerHTML =
+                information[type];
+
+
+            modal.classList.add("active");
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+
+
+        /* =================================================
+           CLOSE INFO
+        ================================================= */
+
+        function closeInfo() {
+
+            const modal =
+                document.getElementById("infoModal");
+
+            modal.classList.remove("active");
+
+            document.body.style.overflow =
+                "auto";
+
+        }
+
+
+        /* =================================================
+           CLOSE WHEN CLICK OUTSIDE
+        ================================================= */
+
+        document
+            .getElementById("infoModal")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeInfo();
+                }
+
+            });
+
+
+        /* =================================================
+           ESCAPE
+        ================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+                    closeInfo();
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           THEME
+        ================================================= */
+
+        function toggleTheme() {
+
+            document.body.classList.toggle(
+                "light-mode"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

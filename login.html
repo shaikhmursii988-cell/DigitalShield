@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Login | DigitalShield</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body class="login-page">
+
+
+    <!-- Background Glow -->
+
+    <div class="login-glow glow-one"></div>
+
+    <div class="login-glow glow-two"></div>
+
+
+
+    <!-- Main Container -->
+
+    <div class="login-container">
+
+
+        <!-- =====================================
+             DIGITALSHIELD LOGO
+        ====================================== -->
+
+        <div class="login-logo">
+
+
+            <div class="login-shield">
+                🛡️
+            </div>
+
+
+            <div class="login-brand">
+
+                Digital<span>Shield</span>
+
+                <small>
+                    DIGITAL SAFETY AWARENESS
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             LOGIN CARD
+        ====================================== -->
+
+        <div class="login-card">
+
+
+            <!-- Login Icon -->
+
+            <div class="login-card-icon">
+                🔐
+            </div>
+
+
+
+            <!-- Heading -->
+
+            <h1>
+                Welcome Back
+            </h1>
+
+
+            <p class="login-subtitle">
+
+                Login to continue your
+                digital safety journey.
+
+            </p>
+
+
+
+            <!-- =================================
+                 EMAIL
+            ================================== -->
+
+            <div class="input-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email">
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 PASSWORD
+            ================================== -->
+
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+
+                <div class="password-box">
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password">
+
+
+                    <button
+                        type="button"
+                        id="passwordButton"
+                        onclick="togglePassword()">
+
+                        👁️
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 OPTIONS
+            ================================== -->
+
+            <div class="login-options">
+
+
+                <label class="remember">
+
+                    <input
+                        type="checkbox"
+                        id="remember">
+
+                    <span>
+                        Remember me
+                    </span>
+
+                </label>
+
+
+                <a
+                    href="#"
+                    onclick="forgotPassword(event)">
+
+                    Forgot Password?
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 LOGIN BUTTON
+            ================================== -->
+
+            <button
+                type="button"
+                class="login-button"
+                onclick="loginUser()">
+
+                Login
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+
+            <!-- =================================
+                 LOGIN MESSAGE
+            ================================== -->
+
+            <div
+                id="loginMessage"
+                class="login-message">
+            </div>
+
+
+
+            <!-- =================================
+                 USER LOGIN STATUS
+            ================================== -->
+
+            <div
+                id="userStatus"
+                class="user-status"
+                style="display:none;">
+
+                👤 Logged in as:
+
+                <strong id="loggedUser"></strong>
+
+            </div>
+
+
+
+            <!-- =================================
+                 SIGN UP
+            ================================== -->
+
+            <div class="signup-text">
+
+                Don't have an account?
+
+                <a
+                    href="#"
+                    onclick="showSignup(event)">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             BACK TO HOME
+        ====================================== -->
+
+        <a
+            href="index.html"
+            class="back-home">
+
+            ← Back to DigitalShield
+
+        </a>
+
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <p class="login-footer">
+
+            © 2026 DigitalShield
+            • CEP Digital Safety Awareness Project
+
+        </p>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
